@@ -240,7 +240,7 @@ function doGps() {
     if (done) stopGps();
   }, function (err) {
     stopGps();
-    $('gpsMsg').innerHTML = '<span class="err">' + (err.code === 1 ? 'مفيش إذن للموقع. فعّل صلاحية الموقع للتطبيق من إعدادات الموبايل.' : 'تعذّر تحديد الموقع، جرّب تاني.') + '</span>';
+    $('gpsMsg').innerHTML = '<span class="err">' + (err.code === 1 ? 'مفيش إذن للموقع. افتح إعدادات الموبايل ← التطبيقات ← «نقاط الموقع» ← الأذونات ← الموقع ← اسمح.' : 'تعذّر تحديد الموقع، جرّب تاني.') + '</span>';
   }, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
 }
 $('btnGps').onclick = function () { setMode('ll'); doGps(); };
@@ -475,4 +475,33 @@ window.__app = { get pts() { return pts; }, buildKML: buildKML, buildXLSX: build
 openDB().then(dbAll).then(function (a) { pts = a.sort(function (x, y) { return x.ts - y.ts; }); renderList(); });
 $('f-zone').value = S.zone;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+
+
+/* ---------- location permission prompt ---------- */
+(function () {
+  var ov = document.getElementById('permOv');
+  var T = document.getElementById('permT'), P = document.getElementById('permP'), GO = document.getElementById('permGo'), SK = document.getElementById('permSkip');
+  function close() { ov.classList.remove('on'); }
+  function denied() {
+    T.textContent = 'إذن الموقع مقفول';
+    P.textContent = 'عشان زرار GPS يشتغل: افتح إعدادات الموبايل ← التطبيقات ← «نقاط الموقع» ← الأذونات ← الموقع ← اسمح. وتقدر تستخدم التطبيق من غير GPS وتكتب الإحداثيات بإيدك.';
+    GO.style.display = 'none'; SK.textContent = 'تمام'; ov.classList.add('on');
+  }
+  function ask() {
+    if (!navigator.geolocation) { close(); return; }
+    GO.disabled = true; GO.textContent = 'استنى…';
+    navigator.geolocation.getCurrentPosition(function () { close(); if (window.toast) toast('تم تفعيل الموقع'); },
+      function (err) { GO.disabled = false; GO.textContent = 'السماح بالموقع'; if (err && err.code === 1) denied(); else close(); },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+  }
+  GO.onclick = ask;
+  SK.onclick = close;
+  if (!navigator.geolocation) return;
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: 'geolocation' }).then(function (s) {
+      if (s.state === 'prompt') ov.classList.add('on');
+      else if (s.state === 'denied' && !sessionStorage.getItem('permShown')) { sessionStorage.setItem('permShown', '1'); denied(); }
+    }).catch(function () { ov.classList.add('on'); });
+  } else ov.classList.add('on');
 })();
