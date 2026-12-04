@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c11">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>نقاط الموقع</title>
+<style>
+:root{--bg:#080c11;--card:#111a23;--card2:#17232f;--line:#243445;--tx:#e9f0f6;--mut:#8fa2b3;--am:#f5a524;--ok:#35c27a;--bad:#ef5b5b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",Tahoma,sans-serif;font-size:16px}
+body{padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}
+header .cnt{font-size:13px;color:var(--mut)}
+main{padding:14px;max-width:720px;margin:0 auto}
+.screen{display:none}.screen.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1118;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px 9px;font-size:12.5px;font-family:inherit}
+nav button b{display:block;font-size:20px;line-height:1.2;font-weight:400}
+nav button.on{color:var(--am)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--am)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0b1118;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit}
+input[type=checkbox]{width:22px;height:22px;padding:0}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--am);border-color:var(--am)}
+.ltr{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{background:var(--am);color:#1b1200;border:0;border-radius:11px;padding:12px 14px;font-size:15.5px;font-weight:700;font-family:inherit}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line);font-weight:600}
+.btn.bad{background:#3a1a1d;color:#ff9a9a;border:1px solid #5a2a2e}
+.btn.sm{padding:8px 11px;font-size:13.5px;border-radius:9px}
+.btn:disabled{opacity:.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btns .btn{flex:1;min-width:120px}
+.seg{display:flex;background:#0b1118;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;color:var(--mut);padding:10px;font-family:inherit;font-size:14.5px}
+.seg button.on{background:var(--am);color:#1b1200;font-weight:700}
+.pt{display:flex;gap:10px;align-items:flex-start}
+.pt .sel{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mut);background:none;font-family:inherit}
+.pt .sel.on{background:var(--am);color:#1b1200;border-color:var(--am)}
+.pt .body{flex:1;min-width:0}
+.pt .nm{font-weight:700;font-size:16.5px}
+.pt .co{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#cfe0ee;margin-top:3px;line-height:1.5}
+.pt .ds{font-size:13.5px;color:var(--mut);margin-top:3px}
+.pt img{width:56px;height:56px;object-fit:cover;border-radius:9px;flex:none}
+.small{font-size:12.5px;color:var(--mut)}
+.res{background:#0b1118;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:10px;font-size:14.5px;line-height:1.7}
+.res .k{color:var(--mut)}
+.res .v{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace;display:inline-block}
+.warn{color:#ffcf6b}.err{color:var(--bad)}.okc{color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:34px 10px;line-height:1.9}
+svg.plot{width:100%;height:auto;background:#0b1118;border:1px solid var(--line);border-radius:12px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#22313f;color:#fff;padding:10px 16px;border-radius:22px;font-size:14px;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.chip{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:2px 9px;font-size:12.5px;margin:2px;direction:ltr}
+.hint{background:#14202b;border-radius:10px;padding:9px 11px;font-size:13px;color:var(--mut);line-height:1.7;margin-top:8px}
+</style>
+</head>
+<body>
+<header><h1>📍 نقاط الموقع</h1><span class="cnt" id="hdrCnt"></span></header>
+<main>
+
+<section class="screen on" id="s-list">
+  <div class="btns" style="margin-top:0">
+    <button class="btn" id="btnNew">＋ نقطة جديدة</button>
+    <button class="btn sec" id="btnGpsQuick">📡 نقطة من GPS</button>
+  </div>
+  <div class="btns" style="margin-bottom:12px">
+    <button class="btn sec sm" id="btnSelAll">تحديد الكل</button>
+    <button class="btn sec sm" id="btnSelNone">إلغاء التحديد</button>
+    <button class="btn bad sm" id="btnDelSel">حذف المحدد</button>
+  </div>
+  <div id="list"></div>
+  <div class="hint" id="listHint">دوس على الدايرة جنب كل نقطة تحدّدها. ترتيب التحديد هو ترتيب النقط في حساب المساحة ورسم الخط.</div>
+</section>
+
+<section class="screen" id="s-form">
+  <div class="card">
+    <h3 id="formTitle">نقطة جديدة</h3>
+    <label>رقم / اسم النقطة</label>
+    <input id="f-name" class="ltr" autocomplete="off">
+    <label>نوع الإحداثيات</label>
+    <div class="seg" id="modeSeg"><button data-m="utm" class="on">UTM (شرقي / شمالي)</button><button data-m="ll">خط طول / عرض</button></div>
+    <div id="boxUtm">
+      <div class="row"><div><label>X (Easting) م</label><input id="f-e" class="ltr" inputmode="decimal" autocomplete="off" placeholder="328802.946"></div>
+      <div><label>Y (Northing) م</label><input id="f-n" class="ltr" inputmode="decimal" autocomplete="off" placeholder="3325199.997"></div></div>
+      <div class="row"><div><label>المنطقة (Zone)</label><input id="f-zone" class="ltr" inputmode="numeric" autocomplete="off"></div>
+      <div><label>نصف الكرة</label><select id="f-hemi"><option value="N">شمال N</option><option value="S">جنوب S</option></select></div></div>
+    </div>
+    <div id="boxLl" style="display:none">
+      <div class="row"><div><label>خط العرض Lat</label><input id="f-lat" class="ltr" autocomplete="off" placeholder="30.0459 أو 30°02'45&quot;N"></div>
+      <div><label>خط الطول Lon</label><input id="f-lon" class="ltr" autocomplete="off" placeholder="31.2243 أو 31°13'27&quot;E"></div></div>
+      <div class="row"><div><label>المنطقة UTM (فاضية = تلقائي)</label><input id="f-zone2" class="ltr" inputmode="numeric" autocomplete="off"></div><div></div></div>
+    </div>
+    <div class="row"><div><label>المنسوب Z (م)</label><input id="f-z" class="ltr" inputmode="decimal" autocomplete="off" placeholder="اختياري"></div><div></div></div>
+    <div class="btns"><button class="btn sec" id="btnGps">📡 جيب إحداثيات مكاني من GPS</button></div>
+    <div class="small" id="gpsMsg" style="margin-top:6px"></div>
+    <div class="res" id="preview" style="display:none"></div>
+    <label>الوصف</label>
+    <textarea id="f-desc" placeholder="مثال: ركن العمود C3، منسوب أرض طبيعية…"></textarea>
+    <label>صورة</label>
+    <div class="row" style="align-items:center"><input type="file" id="f-photo" accept="image/*" capture="environment" style="display:none"><button class="btn sec" id="btnPhoto">📷 صورة</button><button class="btn bad sm" id="btnPhotoDel" style="display:none">حذف الصورة</button></div>
+    <img id="photoPrev" style="display:none;width:100%;max-height:240px;object-fit:contain;margin-top:8px;border-radius:10px">
+    <div class="btns">
+      <button class="btn" id="btnSave">حفظ</button>
+      <button class="btn sec" id="btnSaveNext">حفظ ونقطة تانية</button>
+      <button class="btn sec" id="btnCancel">إلغاء</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-tools">
+  <div class="card">
+    <h3>🔁 تحويل UTM ⇄ خط طول وعرض</h3>
+    <div class="seg" id="cvSeg"><button data-d="u2l" class="on">UTM ← Lat/Lon</button><button data-d="l2u">Lat/Lon ← UTM</button></div>
+    <div id="cvU">
+      <div class="row"><div><label>X (Easting)</label><input id="c-e" class="ltr" inputmode="decimal" autocomplete="off"></div><div><label>Y (Northing)</label><input id="c-n" class="ltr" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="row"><div><label>Zone</label><input id="c-zone" class="ltr" inputmode="numeric" autocomplete="off"></div><div><label>نصف الكرة</label><select id="c-hemi"><option value="N">N</option><option value="S">S</option></select></div></div>
+    </div>
+    <div id="cvL" style="display:none">
+      <div class="row"><div><label>Lat</label><input id="c-lat" class="ltr" autocomplete="off"></div><div><label>Lon</label><input id="c-lon" class="ltr" autocomplete="off"></div></div>
+      <div class="row"><div><label>Zone (فاضية = تلقائي)</label><input id="c-zone2" class="ltr" inputmode="numeric" autocomplete="off"></div><div></div></div>
+    </div>
+    <div class="res" id="cvRes">اكتب الإحداثيات وهتظهر النتيجة هنا.</div>
+    <div class="btns"><button class="btn sec" id="cvSave">💾 احفظها كنقطة</button></div>
+  </div>
+
+  <div class="card">
+    <h3>📏 المسافة بين نقطتين</h3>
+    <div class="row"><div><label>من</label><select id="d-a" class="ltr"></select></div><div><label>إلى</label><select id="d-b" class="ltr"></select></div></div>
+    <div class="res" id="distRes">أضف نقطتين على الأقل.</div>
+  </div>
+
+  <div class="card">
+    <h3>⬠ المساحة والمحيط</h3>
+    <div class="small">بتحسب من النقط المحددة في شاشة «النقاط» بنفس ترتيب التحديد (3 نقط أو أكتر).</div>
+    <div class="res" id="areaRes">حدّد 3 نقط أو أكتر.</div>
+    <div id="plotBox" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section class="screen" id="s-export">
+  <div class="card">
+    <h3>📤 تصدير</h3>
+    <label>اسم المشروع (بيتحط في اسم الملف)</label>
+    <input id="x-proj" autocomplete="off" placeholder="مثال: عمارة الحي الثالث">
+    <label>اللي هيتصدّر</label>
+    <select id="x-scope"><option value="all">كل النقط</option><option value="sel">النقط المحددة بس</option></select>
+    <label>في ملف Google Earth (KML)</label>
+    <select id="x-shape"><option value="none">نقط بس</option><option value="line">نقط + خط يوصلها بالترتيب</option><option value="poly">نقط + مضلع (حدود قطعة)</option></select>
+    <div class="btns">
+      <button class="btn" data-x="kml">🌍 KML (Google Earth)</button>
+      <button class="btn sec" data-x="xlsx">📊 Excel</button>
+      <button class="btn sec" data-x="csv">📄 CSV</button>
+    </div>
+    <div class="btns">
+      <button class="btn sec" data-x="kmlShare">↗ مشاركة KML</button>
+      <button class="btn sec" data-x="xlsxShare">↗ مشاركة Excel</button>
+    </div>
+    <div class="hint">بعد التحميل افتح ملف KML من تحميلات الموبايل أو من الواتساب، وبيفتح في Google Earth على طول وتشوف النقط على الخريطة. ملف Excel فيه الإحداثيات UTM وخط الطول والعرض والمنسوب والوصف. الصور بتفضل في التطبيق ومش بتتصدّر.</div>
+  </div>
+  <div class="card">
+    <h3>📥 استيراد نقط</h3>
+    <div class="small">الصق نقط، كل نقطة في سطر: الاسم، ثم الإحداثيات. اختار النوع:</div>
+    <div class="seg" id="imSeg" style="margin-top:8px"><button data-i="utm" class="on">اسم, X, Y, Z</button><button data-i="ll">اسم, Lat, Lon, Z</button></div>
+    <label>Zone للـ UTM</label><input id="i-zone" class="ltr" inputmode="numeric" autocomplete="off">
+    <textarea id="i-text" class="ltr" style="min-height:110px" placeholder="P1, 328802.946, 3325199.997, 12.5&#10;P2, 328850.1, 3325240.3"></textarea>
+    <div class="btns"><button class="btn" id="btnImport">استيراد</button></div>
+  </div>
+  <div class="card">
+    <h3>⚙ إعدادات وحفظ احتياطي</h3>
+    <div class="row"><div><label>Zone الافتراضي</label><input id="s-zone" class="ltr" inputmode="numeric" autocomplete="off"></div><div><label>نصف الكرة الافتراضي</label><select id="s-hemi"><option value="N">شمال N</option><option value="S">جنوب S</option></select></div></div>
+    <div class="hint">الإحداثيات المعتمدة هنا هي WGS84 / UTM (زي GPS وGoogle Earth). مصر عادة في Zone 35 (غرب 30°شرق) أو Zone 36 (القنطرة والإسماعيلية والقاهرة والسويس). لو شغلك على شبكة محلية (مصرية أحمر/أزرق) لازم تتحول لـ WGS84 الأول.</div>
+    <div class="btns"><button class="btn sec" data-x="json">💾 نسخة احتياطية JSON</button><button class="btn sec" id="btnRestore">استرجاع نسخة</button><input type="file" id="restoreFile" accept=".json,application/json" style="display:none"></div>
+    <div class="btns"><button class="btn bad" id="btnWipe">حذف كل النقط</button></div>
+  </div>
+</section>
+
+</main>
+<nav>
+  <button data-s="list" class="on"><b>📋</b>النقاط</button>
+  <button data-s="form"><b>＋</b>إضافة</button>
+  <button data-s="tools"><b>🧮</b>أدوات</button>
+  <button data-s="export"><b>📤</b>تصدير</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
