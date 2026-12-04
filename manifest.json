@@ -1,0 +1,17 @@
+{
+  "name": "نقاط الموقع",
+  "short_name": "نقاط الموقع",
+  "description": "تسجيل إحداثيات النقط، تحويل UTM وخط الطول والعرض، مسافة ومساحة، وتصدير KML لـ Google Earth وExcel.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080c11",
+  "theme_color": "#080c11",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
