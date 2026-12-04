@@ -58,6 +58,12 @@ svg.plot{width:100%;height:auto;background:#0b1118;border:1px solid var(--line);
 .toast.on{opacity:1}
 .chip{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:2px 9px;font-size:12.5px;margin:2px;direction:ltr}
 .hint{background:#14202b;border-radius:10px;padding:9px 11px;font-size:13px;color:var(--mut);line-height:1.7;margin-top:8px}
+.permov{position:fixed;inset:0;z-index:50;background:rgba(8,12,17,.96);display:none;align-items:center;justify-content:center;padding:20px}
+.permov.on{display:flex}
+.permbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center}
+.permbox .ic{font-size:44px}.permbox h2{margin:8px 0;color:var(--am);font-size:20px}
+.permbox p{color:var(--mut);line-height:1.8;margin:8px 0}
+.permbox .btn{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -188,6 +194,13 @@ svg.plot{width:100%;height:auto;background:#0b1118;border:1px solid var(--line);
   <button data-s="export"><b>📤</b>تصدير</button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="permov" id="permOv"><div class="permbox">
+<div class="ic">📍</div>
+<h2 id="permT">السماح بالموقع</h2>
+<p id="permP">التطبيق محتاج إذن الموقع عشان زرار GPS يجيب إحداثيات مكانك ويسجلها كنقطة. الموقع بيستخدم وقت ما تدوس على الزرار بس، وبيفضل على موبايلك.</p>
+<button class="btn" id="permGo">السماح بالموقع</button>
+<button class="btn sec" id="permSkip">مش دلوقتي</button>
+</div></div>
 <script src="geo.js"></script>
 <script src="app.js"></script>
 </body>
